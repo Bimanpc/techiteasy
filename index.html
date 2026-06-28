@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPS Manager Interface</title>
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --bg-dark: #1a1d21;
+            --card-bg: #242930;
+            --text-light: #ffffff;
+            --text-muted: #9ca3af;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px; /* Mobile approximation */
+            background-color: var(--bg-dark);
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        h1 {
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        .status-badge {
+            font-size: 0.875rem;
+            padding: 4px 12px;
+            border-radius: 12px;
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .server-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .metric-item {
+            text-align: left;
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .metric-value {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .btn-secondary {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--text-light);
+            margin-top: 8px;
+        }
+
+        .console-log {
+            background-color: #0f1115;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.875rem;
+            height: 120px;
+            overflow-y: auto;
+            margin-top: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .log-entry {
+            margin-bottom: 4px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>VPS Control</h1>
+        <div id="connectionStatus" class="status-badge">Connected</div>
+    </header>
+
+    <div class="server-card">
+        <div style="display:flex; justify-content:space-between;">
+            <strong>Ubuntu 22.04 LTS</strong>
+            <span style="color:var(--text-muted)">IP: 192.0.2.1</span>
+        </div>
+        
+        <div class="metric-grid">
+            <div class="metric-item">
+                <div class="metric-label">CPU Load</div>
+                <div class="metric-value">12%</div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-label">Memory</div>
+                <div class="metric-value">2.4 GB / 8 GB</div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-label">Storage</div>
+                <div class="metric-value">45% Used</div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-label">Uptime</div>
+                <div class="metric-value">4 Days 12h</div>
+            </div>
+        </div>
+
+        <button onclick="toggleServer()" class="action-btn btn-primary">Power Cycle</button>
+        <button onclick="openTerminal()" class="action-btn btn-secondary">Open Terminal</button>
+    </div>
+
+    <div class="console-log">
+        <div class="log-entry">[INFO] Connection established.</div>
+        <div class="log-entry">[INFO] Polling metrics...</div>
+        <div class="log-entry">[SUCCESS] Heartbeat received.</div>
+    </div>
+</div>
+
+<script>
+    // Placeholder functions for demonstration
+    function toggleServer() {
+        const log = document.querySelector('.console-log');
+        log.innerHTML += '<br><div class="log-entry">[CMD] Initiating power cycle...</div>';
+        alert("Request sent to backend handler.");
+    }
+
+    function openTerminal() {
+        alert("Redirecting to terminal session module.");
+    }
+</script>
+
+</body>
+</html>
